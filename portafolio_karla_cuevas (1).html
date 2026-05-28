@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karla Cuevas — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --lime: #C8F135;
+    --coral: #FF5C4A;
+    --ink: #0D0D0D;
+    --paper: #F5F2EA;
+    --mid: #1A1A1A;
+    --muted: #555;
+    --card-bg: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: var(--ink);
+    border-bottom: 2px solid var(--lime);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem; color: var(--lime);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; color: #aaa;
+    text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--lime); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: var(--lime);
+    opacity: 0.04;
+    top: -200px; right: -200px;
+  }
+  .hero-label {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--lime);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 2px; background: var(--lime);
+  }
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    color: #fff;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name span { color: var(--lime); }
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #999;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-desc strong { color: #fff; font-weight: 500; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--lime);
+    color: var(--ink);
+    padding: 0.85rem 2rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-decoration: none; border: none; cursor: pointer;
+    display: inline-block;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,241,53,0.3); }
+  .btn-outline {
+    border: 1.5px solid #444;
+    color: #ccc;
+    padding: 0.85rem 2rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-decoration: none; cursor: pointer;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--lime); color: var(--lime); }
+
+  .hero-right {
+    position: relative;
+    display: flex; flex-direction: column; gap: 1.5rem;
+  }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    padding: 1.5rem;
+  }
+  .stat-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem; font-weight: 800;
+    color: var(--lime);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-label { font-size: 0.8rem; color: #666; letter-spacing: 0.05em; text-transform: uppercase; }
+  .hero-badge {
+    background: var(--coral);
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem; font-weight: 500; color: #fff;
+    align-self: flex-start;
+  }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--coral);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::before { content: ''; width: 24px; height: 2px; background: var(--coral); }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800; line-height: 1.05;
+    margin-bottom: 3rem;
+  }
+
+  /* SKILLS */
+  .skills-section { background: var(--ink); }
+  .skills-section .section-title { color: #fff; }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .skill-cat {
+    border: 1px solid #222;
+    padding: 2rem;
+    position: relative; overflow: hidden;
+  }
+  .skill-cat::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%;
+  }
+  .skill-cat.lime::before { background: var(--lime); }
+  .skill-cat.coral::before { background: var(--coral); }
+  .skill-cat.blue::before { background: #4FC3F7; }
+  .skill-cat.purple::before { background: #CE93D8; }
+  .skill-cat-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.85rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: #fff; margin-bottom: 1.25rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    font-size: 0.8rem; padding: 0.35rem 0.75rem;
+    background: #1f1f1f; color: #bbb;
+    border: 1px solid #2a2a2a;
+    font-weight: 500;
+  }
+
+  /* PROJECTS */
+  .projects-section { background: var(--paper); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    background: var(--card-bg);
+    border: 1.5px solid #e5e0d8;
+    padding: 2rem;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+  .project-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem; font-weight: 800;
+    color: #e8e3db; line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .project-type {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .project-type.ui { color: var(--coral); }
+  .project-type.dev { color: #4FC3F7; }
+  .project-type.award { color: #CE93D8; }
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 0.75rem; color: var(--ink);
+  }
+  .project-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.5rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .project-tag {
+    font-size: 0.72rem; padding: 0.2rem 0.6rem;
+    background: #f0ece4; color: #666;
+    font-weight: 500;
+  }
+
+  /* EXPERIENCE */
+  .exp-section { background: var(--ink); }
+  .exp-section .section-title { color: #fff; }
+  .exp-item {
+    border-bottom: 1px solid #222;
+    padding: 2rem 0;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .exp-item:first-of-type { border-top: 1px solid #222; }
+  .exp-date { font-size: 0.8rem; color: #555; font-weight: 500; letter-spacing: 0.05em; padding-top: 0.2rem; }
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1.1rem; color: #fff;
+    margin-bottom: 0.25rem;
+  }
+  .exp-company { font-size: 0.85rem; color: var(--lime); margin-bottom: 0.75rem; font-weight: 500; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.88rem; color: #777;
+    padding: 0.3rem 0 0.3rem 1rem;
+    position: relative; line-height: 1.6;
+  }
+  .exp-bullets li::before { content: '—'; position: absolute; left: 0; color: #444; }
+
+  /* EDUCATION & AWARDS */
+  .edu-section { background: var(--paper); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .edu-item { margin-bottom: 2rem; }
+  .edu-year { font-size: 0.75rem; color: var(--coral); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+  .edu-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.2rem; }
+  .edu-sub { font-size: 0.85rem; color: var(--muted); }
+  .award-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+  .award-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: var(--lime);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .award-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.15rem; }
+  .award-detail { font-size: 0.8rem; color: var(--muted); }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--lime);
+    text-align: center;
+    padding: 6rem 4rem;
+  }
+  .contact-section .section-label { justify-content: center; color: #4a5a00; }
+  .contact-section .section-label::before { background: #4a5a00; }
+  .contact-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800; line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .contact-email {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--ink); text-decoration: none;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 2px;
+    display: inline-block;
+    margin-bottom: 2rem;
+  }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    padding: 0.7rem 1.5rem;
+    background: var(--ink); color: var(--lime);
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.85rem; letter-spacing: 0.05em;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .contact-link:hover { opacity: 0.8; }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 2rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  footer p { font-size: 0.8rem; color: #444; }
+  footer span { font-size: 0.8rem; color: #333; }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    animation: fadeUp 0.7s forwards;
+  }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  .d1 { animation-delay: 0.1s; }
+  .d2 { animation-delay: 0.25s; }
+  .d3 { animation-delay: 0.4s; }
+  .d4 { animation-delay: 0.55s; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .edu-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">KC — Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Habilidades</a></li>
+    <li><a href="#projects">Proyectos</a></li>
+    <li><a href="#experience">Experiencia</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-label fade-up d1">Diseño UI/UX · Desarrollo de Software</div>
+    <h1 class="hero-name fade-up d2">
+      Karla<br><span>Cuevas</span><br>Acosta
+    </h1>
+    <p class="hero-desc fade-up d3">
+      Estudiante de <strong>Ingeniería de Software en INTEC</strong>, bilingüe,
+      con experiencia en diseño centrado en el usuario y desarrollo con C++ y C#.
+      Construyo interfaces que se sienten bien y código que funciona.
+    </p>
+    <div class="hero-btns fade-up d4">
+      <a href="#projects" class="btn-primary">Ver proyectos</a>
+      <a href="#contact" class="btn-outline">Contactar</a>
+    </div>
+  </div>
+  <div class="hero-right fade-up d3">
+    <div class="hero-badge">
+      <span class="pulse"></span>
+      Disponible para proyectos
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-number">3.85</div>
+        <div class="stat-label">GPA / 4.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">8vo</div>
+        <div class="stat-label">Trimestre INTEC</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">2+</div>
+        <div class="stat-label">Años experiencia</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">C2</div>
+        <div class="stat-label">Inglés bilingüe</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-label">Lo que domino</div>
+  <h2 class="section-title" style="color:#fff">Habilidades técnicas</h2>
+  <div class="skills-grid">
+    <div class="skill-cat lime">
+      <div class="skill-cat-title">Diseño UI/UX</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Figma (Experta)</span>
+        <span class="skill-tag">Adobe Photoshop</span>
+        <span class="skill-tag">After Effects</span>
+        <span class="skill-tag">Diseño centrado en el usuario</span>
+        <span class="skill-tag">Prototipado</span>
+      </div>
+    </div>
+    <div class="skill-cat coral">
+      <div class="skill-cat-title">Desarrollo de Software</div>
+      <div class="skill-tags">
+        <span class="skill-tag">C++</span>
+        <span class="skill-tag">C#</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Algoritmos y estructuras</span>
+        <span class="skill-tag">POO</span>
+        <span class="skill-tag">Agile / Scrum</span>
+      </div>
+    </div>
+    <div class="skill-cat blue">
+      <div class="skill-cat-title">Productividad</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Excel Avanzado</span>
+        <span class="skill-tag">PowerPoint</span>
+        <span class="skill-tag">Word Avanzado</span>
+        <span class="skill-tag">Certificación IC3</span>
+      </div>
+    </div>
+    <div class="skill-cat purple">
+      <div class="skill-cat-title">Administración y Finanzas</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Control de NCF</span>
+        <span class="skill-tag">Reportes 606/607</span>
+        <span class="skill-tag">Análisis financiero</span>
+        <span class="skill-tag">Gestión documental</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects-section">
+  <div class="section-label">Mi trabajo</div>
+  <h2 class="section-title">Proyectos destacados</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-type award">🏆 Competencia Internacional</div>
+      <div class="project-name">Babson College Global Student Challenge</div>
+      <p class="project-desc">Seleccionada para representar a INTEC en este desafío global de emprendimiento e innovación de Babson College, una de las universidades de negocios más reconocidas del mundo.</p>
+      <div class="project-tags">
+        <span class="project-tag">Emprendimiento</span>
+        <span class="project-tag">Innovación</span>
+        <span class="project-tag">2025</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-type dev">⚡ Hackathon</div>
+      <div class="project-name">Hackathon Ualett 2026</div>
+      <p class="project-desc">Participante seleccionada en el Hackathon Ualett 2026, desarrollando soluciones tecnológicas bajo presión de tiempo con un equipo multidisciplinario.</p>
+      <div class="project-tags">
+        <span class="project-tag">Desarrollo rápido</span>
+        <span class="project-tag">Trabajo en equipo</span>
+        <span class="project-tag">2026</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-type ui">🎨 Diseño</div>
+      <div class="project-name">2.° Lugar — Concurso Nacional de Photoshop</div>
+      <p class="project-desc">Segundo lugar en el Concurso Nacional de Photoshop 2024, avalado por Adobe, Certiport y ETC Iberoamérica RD, demostrando dominio avanzado de diseño digital.</p>
+      <div class="project-tags">
+        <span class="project-tag">Adobe Photoshop</span>
+        <span class="project-tag">Diseño digital</span>
+        <span class="project-tag">Adobe Certified</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <div class="project-type award">🌱 Emprendimiento Social</div>
+      <div class="project-name">3.er Lugar — Taller UNIBE</div>
+      <p class="project-desc">Tercer lugar en el Taller Competitivo de Emprendimiento Social de la Universidad Iberoamericana (UNIBE), combinando impacto social con visión de negocio.</p>
+      <div class="project-tags">
+        <span class="project-tag">Emprendimiento social</span>
+        <span class="project-tag">UNIBE</span>
+        <span class="project-tag">2024</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">05</div>
+      <div class="project-type award">♻️ Emprendimiento</div>
+      <div class="project-name">AgriWaste — Plataforma de Reciclaje Inteligente</div>
+      <p class="project-desc">Plataforma digital que centraliza la cadena de reciclaje en RD mediante IA, incentivos financieros y trazabilidad certificada. Dirigida a ciudadanos y empresas sujetas a la Ley 225-20. Presentada en la Feria de ProIndustria 2026.</p>
+      <div class="project-tags">
+        <span class="project-tag">IA & Logística</span>
+        <span class="project-tag">UI/UX</span>
+        <span class="project-tag">B2C & B2B</span>
+        <span class="project-tag">Design Thinking</span>
+        <span class="project-tag">ProIndustria 2026</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">06</div>
+      <div class="project-type ui">💼 UX Corporativa</div>
+      <div class="project-name">Sistemas de Gestión Administrativa — G. Grullon</div>
+      <p class="project-desc">Diseño y optimización de flujos de trabajo para gestión fiscal y financiera, mejorando la eficiencia en recuperación de registros y documentación regulatoria.</p>
+      <div class="project-tags">
+        <span class="project-tag">Excel Avanzado</span>
+        <span class="project-tag">Flujos de trabajo</span>
+        <span class="project-tag">Optimización</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="exp-section">
+  <div class="section-label" style="color:var(--lime)">Trayectoria</div>
+  <h2 class="section-title" style="color:#fff">Experiencia</h2>
+  <div class="exp-item">
+    <div class="exp-date">Jun 2024 — Actualidad</div>
+    <div>
+      <div class="exp-role">Asistente Administrativa</div>
+      <div class="exp-company">G. Grullon y Asociados</div>
+      <ul class="exp-bullets">
+        <li>Gestión de documentación fiscal: control de NCF y reportes impositivos (606/607).</li>
+        <li>Organización de sistemas de archivo, mejorando la eficiencia en recuperación de registros.</li>
+        <li>Soporte ejecutivo: coordinación de agendas y comunicaciones internas.</li>
+        <li>Elaboración de reportes gerenciales con Excel y Word avanzados.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="exp-item">
+    <div class="exp-date">2024</div>
+    <div>
+      <div class="exp-role">Premio a la Colaboración</div>
+      <div class="exp-company">Colegio Serafín De Asís</div>
+      <ul class="exp-bullets">
+        <li>Reconocida por liderazgo y trabajo en equipo durante el bachillerato en Matemáticas.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & AWARDS -->
+<section class="edu-section">
+  <div class="section-label">Formación y logros</div>
+  <h2 class="section-title">Educación & Premios</h2>
+  <div class="edu-grid">
+    <div>
+      <div class="edu-item">
+        <div class="edu-year">2022 — 2027 (prevista)</div>
+        <div class="edu-title">Ingeniería de Software</div>
+        <div class="edu-sub">INTEC — Instituto Tecnológico de Santo Domingo<br>GPA 3.85 / 4.00 · 8vo trimestre<br><strong style="color:var(--coral)">Beca Nacional MESCyT 2025</strong></div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2024</div>
+        <div class="edu-title">Bachillerato en Matemáticas</div>
+        <div class="edu-sub">Colegio Serafín De Asís</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">Certificaciones</div>
+        <div class="edu-title">Cursos y certificados</div>
+        <div class="edu-sub">
+          POO · Lógica de Programación · Agile Software Dev ·
+          MySQL for Data Analytics · Human-Centered Design ·
+          IT Fundamentals · Certificación IC3 · Adobe Photoshop
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="award-item">
+        <div class="award-icon">🏅</div>
+        <div>
+          <div class="award-name">Beca Nacional MESCyT 2025</div>
+          <div class="award-detail">Ministerio de Educación Superior, Ciencia y Tecnología — RD</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">🌍</div>
+        <div>
+          <div class="award-name">Babson College Global Student Challenge</div>
+          <div class="award-detail">Seleccionada — 2025</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">⚡</div>
+        <div>
+          <div class="award-name">Hackathon Ualett</div>
+          <div class="award-detail">Seleccionada — 2026</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">🎨</div>
+        <div>
+          <div class="award-name">2.° Lugar — Concurso Nacional de Photoshop</div>
+          <div class="award-detail">Adobe · Certiport · ETC Iberoamérica RD — 2024</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">🌱</div>
+        <div>
+          <div class="award-name">3.er Lugar — Emprendimiento Social UNIBE</div>
+          <div class="award-detail">Universidad Iberoamericana — 2024</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-icon">🤝</div>
+        <div>
+          <div class="award-name">Premio a la Colaboración</div>
+          <div class="award-detail">Colegio Serafín De Asís — 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-label">¿Trabajamos juntos?</div>
+  <h2 class="contact-title">Hablemos.</h2>
+  <a href="mailto:karlacuevas009@gmail.com" class="contact-email">karlacuevas009@gmail.com</a>
+  <br><br>
+  <div class="contact-links">
+    <a href="https://www.linkedin.com/in/karlacuevasacosta" class="contact-link">LinkedIn</a>
+    <a href="tel:8295507520" class="contact-link">(829) 550-7520</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Karla Octavia Cuevas Acosta</p>
+  <span>Diseñado & desarrollado por Karla</span>
+</footer>
+
+</body>
+</html>
